@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vidéo RGPD</title>
+    
+    <!-- Script tarteaucitron.js -->
+    <script src="./tarteaucitron/tarteaucitron.min.js"></script>
+    
+    <!-- Initialisation de tarteaucitron -->
+    <script>
+      tarteaucitron.init({
+        privacyUrl: "../assets/politique-de-confidentialite.md" /* URL de la politique de confidentialité */,
+        hashtag: "#tarteaucitron" /* Permet d'ouvrir le panneau via l'URL */,
+        highPrivacy: true /* Mode de consentement explicite */,
+        handleBrowserDNTRequest: false,
+        removeCredit: true,
+        moreInfoLink: true,
+        useExternalCss: false,
+        readmoreLink: "",
+      });
+    </script>
+  </head>
+  <body>
+    <h1>Intégration d'une vidéo YouTube</h1>
+    
+    <p>Cette page utilise tarteaucitron.js pour gérer votre consentement avant de charger la vidéo YouTube.</p>
+    
+    <!-- Intégration YouTube avec tarteaucitron -->
+    <div class="youtube_player" videoID="dQw4w9WgXcQ" width="560" height="315" theme="dark" rel="0" controls="1" showinfo="1"></div>
+    
+    <script>
+      // Activation du service YouTube
+      tarteaucitron.user.youtubeEmbedId = 'dQw4w9WgXcQ'; // ID de la vidéo YouTube
+      (tarteaucitron.job = tarteaucitron.job || []).push('youtube');
+    </script>
+    
+    <p style="margin-top: 2rem;">
+      <small>
+        💡 <strong>Note :</strong> Remplacez l'ID de la vidéo (<code>dQw4w9WgXcQ</code>) par celui de votre choix depuis YouTube.
+        Pour trouver l'ID, regardez l'URL de la vidéo : <code>https://www.youtube.com/watch?v=<strong>ID_VIDEO</strong></code>
+      </small>
+    </p>
+    
+  </body>
+</html>
